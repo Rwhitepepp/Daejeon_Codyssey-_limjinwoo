@@ -1,137 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <link rel="stylesheet" href="css/다크모드.css">  
-    <title> 나의 소개 사이트</title>
-        <style>
-            header {
-                    display: flex; 
-                    align-items: center;
-                    gap: 30px;
-                    }
-            nav {
-                display: flex; 
-                gap: 30px;
-                margin-right: auto;
-                }
-            nav > ul {position: relative;}
-            nav > ul > li {
-                    padding: 3px 3px;
-                    cursor: pointer;
-                    }
-            nav a {
-                text-decoration: none;
-                color: var(--text-color);
-                display: block;
-                background-color: var(--background-color);
-                }
-            ul > li {list-style: none;}
-            ul > li:hover > ul {display: block;}
-            ul > li > ul { 
-                top: calc(100% + 3px);
-                position:absolute;
-                display: none;
-                white-space: nowrap;
-                margin: 0;
-                padding: 0;
-                }
-            li {padding: 3px 3px;}
-        </style>
-    </head>
-
-    <body>
-        <header>
-            <h1>나의 소개</h1>
-            <nav>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 소개 사이트</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/dark-mode.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>내 이름</h1>
+        <!---이 ☰ 유니코드는 ... 어디서 가져왔는지 까먹었으니 지우지 말 것-->
+        <button type="button" id="hamburger-btn" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">☰</button>
+        <nav id="nav-menu" aria-label="주요 메뉴">
             <ul>
-                <li>
-                    <span>HERO</span>
-                    <ul>
-                        <li><a href = "#greeting">인사말</a></li>
-                        <li><a href = "#CTA-B">CTA 버튼</a></li>
-                    </ul>
-                </li>
+                <li><a href="#greeting">HERO</a></li>
+                <li><a href="#performing">ABOUT</a></li>
+                <li><a href="#skill_stack_list">SKILLS</a></li>
+                <li><a href="#GitHub_API">PROJECTS</a></li>
+                <li><a href="#contact_form">CONTACTS</a></li>
+                <li><a href="#contact_way">연락처</a></li>
             </ul>
+        </nav>
+        <button type="button" id="site-theme-button" aria-pressed="false">다크 모드</button>
+    </header>
 
-            <ul>
-                <li>
-                    <span>ABOUT</span>
-                    <ul>
-                        <li><a href = "#performing">자기소개</a></li>
-                        <li><a href = "#profile">프로필 사진</a></li>
-                    </ul>
-                </li>
+    <main>
+        <section id="greeting" class="reveal">
+            <img src="images/이'게'뭐야.png" alt="게 캐릭터 그림" class="whatacrab-image">
+            <div class="hero-content">
+                <h2>안녕하세요</h2>
+                <p>자기소개 내용</p>
+                <div id="CTA-B">
+                    <a class="button-link" href="#GitHub_API">프로젝트 보러가기</a>
+                    <a class="button-link" href="#contact_form">문의하기</a>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="performing" class="reveal">
+            <h2>ABOUT</h2>
+            <div class="two-col-section">
+                <img src="images/이'게'뭐야.png" alt="임시 프로필로 사용한 게 캐릭터 그림" class="whatacrab-image">
+                <article>
+                    <h3>자기소개</h3>
+                    <p>관심 분야.</p>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="skill_stack_list" class="reveal">
+            <h2>SKILLS</h2>
+            <p>기술</p>
+            <ul class="badge-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
             </ul>
+        </section>
 
-            <ul>
-                <li>
-                    <span>SKILLS</span>
-                    <ul>
-                        <li><a href = "#skill_stack_list">기술 스택 목록</a></li>
-                        <li><a href = "#career">경력</a></li>
-                    </ul>
-                </li>
-            </ul>
+        <hr>
 
-            <ul>
-                <li>
-                    <span>PROJECTS</span>
-                    <ul>
-                        <li><a href = "#GitHub_API">GitHub API 연동 카드</a></li>
-                        <li>자기소개</li>
-                    </ul>
-                </li>
-            </ul>
+        <section id="GitHub_API" class="reveal">
+            <h2>PROJECTS</h2>
+            <p>GitHub</p>
+            <p id="projects-status" role="status" aria-live="polite"></p>
+            <div id="projects-container"></div>
+            <button type="button" id="projects-retry" hidden>다시 시도</button>
+        </section>
 
-            <ul>
-                <li>
-                    <span>CONTACTS</span>
-                    <ul>
-                        <li><a href = "#contact_form">문의 폼</a></li>
-                        <li>자기소개</li>
-                    </ul>
-                </li>
-            </ul>
+        <hr>
 
-            <ul>
-                <li>
-                    <span>FOOTER</span>
-                    <ul>
-                        <li><a href = "#copyright">저작권</a></li>
-                        <li><a href = "#SNS_link">소셜 계정 링크</a></li>
-                    </ul>
-                </li>
-            </ul>
-        
-            <button type="button" id="site-theme-button">다크 모드</button>
+        <section id="contact_form" class="reveal">
+            <h2>CONTACTS</h2>
+            <p>문의</p>
+            <form id="inquiry-form" novalidate>
+                <div class="form-row">
+                    <label for="name">이름</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                    <p id="name-error" class="form-error" aria-live="polite"></p>
+                </div>
+                <div class="form-row">
+                    <label for="email">이메일</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    <p id="email-error" class="form-error" aria-live="polite"></p>
+                </div>
+                <div class="form-row">
+                    <label for="message">메시지</label>
+                    <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+                    <p id="message-error" class="form-error" aria-live="polite"></p>
+                </div>
+                <button type="submit">내용 확인</button>
+                <p id="form-success" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
 
-            </nav>
-        
-        </header>
+    <footer id="contact_way">
+        <h2>연락처</h2>
+        <p>연락처</p>
+        <a href="https://github.com/Rwhitepepp" target="_blank" rel="noopener noreferrer">
+            <img src="images/github.png" alt="" class="github-image"> GitHub
+        </a>
+        <p id="copyright">© 나의 소개 사이트</p>
+    </footer>
 
-        <main>
-            <section id = "greeting">
-                <img src="images/이'게'뭐야.jpg" alt="내 사진">
-                <h2> 안녕하세요. </h2>
-                <h3> 자기소개 내용 </h3>
-            </section>
-
-            <section id = "performing">
-                <img src="images/이'게'뭐야.jpg" alt="내 사진">
-                <h2> 안녕하세요. </h2>
-                <h3> 자세한 자기소개 내용 </h3>
-            </section>
-
-            <section id = "skill_stack_list">
-                <img src="images/이'게'뭐야.jpg" alt="내 사진">
-                <h2> 안녕하세요. </h2>
-                <h3> 자세한 자기소개 내용 </h3>
-            </section>
-
-        </main>
-        <script src = "js/dark-mode"></script>
-    </body>
-   
-   
+    <button type="button" id="scroll-top-btn" aria-label="맨 위로 이동">↑</button>
+</body>
 </html>
