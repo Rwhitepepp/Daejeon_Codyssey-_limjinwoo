@@ -1,0 +1,11 @@
+const site_theme_button = document.querySelector('#site-theme-button');
+const html = document.documentElement;
+
+if (localStorage.getItem('darkMode') === 'true') {
+    html.classList.add('dark-mode');
+}
+
+site_theme_button.addEventListener('click', () => {
+    const isDark = html.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', isDark);
+});

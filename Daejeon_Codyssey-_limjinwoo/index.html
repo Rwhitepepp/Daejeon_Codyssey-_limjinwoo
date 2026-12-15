@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="css/다크모드.css">  
+    <title> 나의 소개 사이트</title>
+        <style>
+            header {
+                    display: flex; 
+                    align-items: center;
+                    gap: 30px;
+                    }
+            nav {
+                display: flex; 
+                gap: 30px;
+                margin-right: auto;
+                }
+            nav > ul {position: relative;}
+            nav > ul > li {
+                    padding: 3px 3px;
+                    cursor: pointer;
+                    }
+            nav a {
+                text-decoration: none;
+                color: var(--text-color);
+                display: block;
+                background-color: var(--background-color);
+                }
+            ul > li {list-style: none;}
+            ul > li:hover > ul {display: block;}
+            ul > li > ul { 
+                top: calc(100% + 3px);
+                position:absolute;
+                display: none;
+                white-space: nowrap;
+                margin: 0;
+                padding: 0;
+                }
+            li {padding: 3px 3px;}
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <h1>나의 소개</h1>
+            <nav>
+
+            <ul>
+                <li>
+                    <span>HERO</span>
+                    <ul>
+                        <li><a href = "#greeting">인사말</a></li>
+                        <li><a href = "#CTA-B">CTA 버튼</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>ABOUT</span>
+                    <ul>
+                        <li><a href = "#performing">자기소개</a></li>
+                        <li><a href = "#profile">프로필 사진</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>SKILLS</span>
+                    <ul>
+                        <li><a href = "#skill_stack_list">기술 스택 목록</a></li>
+                        <li><a href = "#career">경력</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>PROJECTS</span>
+                    <ul>
+                        <li><a href = "#GitHub_API">GitHub API 연동 카드</a></li>
+                        <li>자기소개</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>CONTACTS</span>
+                    <ul>
+                        <li><a href = "#contact_form">문의 폼</a></li>
+                        <li>자기소개</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>FOOTER</span>
+                    <ul>
+                        <li><a href = "#copyright">저작권</a></li>
+                        <li><a href = "#SNS_link">소셜 계정 링크</a></li>
+                    </ul>
+                </li>
+            </ul>
+        
+            <button type="button" id="site-theme-button">다크 모드</button>
+
+            </nav>
+        
+        </header>
+
+        <main>
+            <section id = "greeting">
+                <img src="images/이'게'뭐야.jpg" alt="내 사진">
+                <h2> 안녕하세요. </h2>
+                <h3> 자기소개 내용 </h3>
+            </section>
+
+            <section id = "performing">
+                <img src="images/이'게'뭐야.jpg" alt="내 사진">
+                <h2> 안녕하세요. </h2>
+                <h3> 자세한 자기소개 내용 </h3>
+            </section>
+
+            <section id = "skill_stack_list">
+                <img src="images/이'게'뭐야.jpg" alt="내 사진">
+                <h2> 안녕하세요. </h2>
+                <h3> 자세한 자기소개 내용 </h3>
+            </section>
+
+        </main>
+        <script src = "js/dark-mode"></script>
+    </body>
+   
+   
+</html>
