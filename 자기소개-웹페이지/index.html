@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="css/style.css">  
+    <title> 나의 소개 사이트</title>
+        <!----<style>
+            header {
+                    display: flex; 
+                    align-items: center;
+                    gap: 30px;
+                    }
+            nav {
+                display: flex; 
+                gap: 30px;
+                margin-right: auto;
+                }
+            nav > ul {position: relative;}
+            nav > ul > li {
+                    padding: 3px 3px;
+                    cursor: pointer;
+                    }
+            nav a {
+                text-decoration: none;
+                color: var(--text-color);
+                display: block;
+                background-color: var(--background-color);
+                }
+            ul > li {list-style: none;}
+            ul > li:hover > ul {display: block;}
+            ul > li > ul { 
+                top: calc(100% + 3px);
+                position:absolute;
+                display: none;
+                white-space: nowrap;
+                margin: 0;
+                padding: 0;
+                }
+            li {padding: 3px 3px;}
+        </style>---->
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>내 이름</h1>
+            <button type = "button" id = "hamburger-button">☰</button> <!---이 ☰ 유니코드는 ... 어디서 가져왔는지 까먹었으니 지우지 말 것-->
+            <nav>
+
+            <ul>
+                <li>
+                    <span>HERO</span>
+                    <ul>
+                        <li><a href = "#greeting">인사말</a></li>
+                        <li><a href = "#CTA-B">CTA 버튼</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>ABOUT</span>
+                    <ul>
+                        <li><a href = "#performing">자기소개</a></li>
+                        <li><a href = "#profile">프로필 사진</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>SKILLS</span>
+                    <ul>
+                        <li><a href = "#skill_stack_list">기술 스택 목록</a></li>
+                        <li><a href = "#career">경력</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>PROJECTS</span>
+                    <ul>
+                        <li><a href = "#GitHub_API">GitHub API 연동 카드</a></li>
+                        <li>자기소개</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>CONTACTS</span>
+                    <ul>
+                        <li><a href = "#contact_form">문의 폼</a></li>
+                        <li>자기소개</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <span>FOOTER</span>
+                    <ul>
+                        <li><a href = "#copyright">저작권</a></li>
+                        <li><a href = "#SNS_link">소셜 계정 링크</a></li>
+                        <li><a href = "#contact_way">연락처</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <a href="https://github.com/Rwhitepepp" target="_blank">
+                <img src="images/github.png" alt="깃허브 링크" class = "github-image">
+            </a>
+
+            <button type="button" id="site-theme-button">다크 모드</button>
+
+            </nav>
+        
+        </header>
+
+        <main>
+            <section id = "greeting">
+                <img src="images/이'게'뭐야.png" alt="내 사진" class = "whatacrab-image">
+                <h2> 인사 파트 </h2>
+                <h3> 인사 내용 </h3>
+                <li><a href = "#skill_stack_list">경력 보러가기</a></li>
+                <li><a href = "#contact_way">연락처 보러가기</a></li>
+            </section>
+
+            <hr>
+
+            <section id = "performing">
+                <img src="images/이'게'뭐야.png" alt="내 사진" class = "whatacrab-image">
+                <h2> 자기소개 파트 </h2>
+                <h3> 자세한 자기소개 내용 </h3>
+            </section>
+
+            <hr>
+
+            <section id = "skill_stack_list">
+                <img src="images/이'게'뭐야.png" alt="내 사진" class = "whatacrab-image">
+                <h2> 스킬 파트 </h2>
+                <h3> 자세한 스킬 내용 </h3>
+            </section>
+
+            <hr>
+
+            <section id = "GitHub_API">
+                <h2> 깃허브 API 파트(뭘 넣어야하냐) </h2>
+                <h3> 자세한 API 내용 </h3>
+            </section>
+
+            <hr>
+
+            <section id = "contact_form">
+                <h2> 문의 폼  </h2>
+                <h3> 복사할 수 있게 할까 다운로드 받게 할까 </h3>
+            </section>
+
+            <hr>
+
+            <section id = "contact_way">
+                <h2> 연락처</h2>
+                <h3> 연락처 리스트 </h3>
+            </section>
+
+            
+        </main>
+        <script src = "js/dark-mode"></script>
+    </body>
+   
+   
+</html>
