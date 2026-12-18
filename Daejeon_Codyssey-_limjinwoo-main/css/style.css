@@ -1,0 +1,34 @@
+:root {
+    --site-mode: light; /*사이트 모드 상태*/
+    --button-mark: "☀";
+    --color-background: #f8f9fa; /*배경 색을 눈이 아프지 않도록 약간 어두운 회색으로 */
+    --color-surface: #ffffff; /*카드와 배경이 구분되도록 흰색*/
+    --color-text: #212529; /*색상은 AI로 얻은 조합 사용*/
+}
+
+[data-theme="dark"] {
+    --site-mode: dark; /*사이트 모드 상태*/
+    --button-mark: "⏾";
+    --color-background: #121212; /*배경 색을 눈이 아프지 않도록 약간 어두운 회색으로 */
+    --color-surface: #1e1e1e; /*카드와 배경이 구분되도록 흰색*/
+    --color-text: #f3f4f6; /*색상은 AI로 얻은 조합 사용*/
+}
+
+.darkmode::before {
+    content: var(--button-mark);
+}
+
+.menu {
+        display: flex;
+        li {
+            list-style: none; 
+        }
+        nav {
+            gap: 10px;
+        }
+    }
+
+.profile-image {
+        max-width: 30%;
+        max-height: 30%;
+    }
