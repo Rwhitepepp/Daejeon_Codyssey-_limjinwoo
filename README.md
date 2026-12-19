@@ -4,7 +4,7 @@
 
 ## 배포 URL
 
-- GitHub Pages: https://Rwhitepepp.github.io/Daejeon_Codyssey-_limjinwoo/
+- GitHub Pages: [https://Rwhitepepp.github.io/Daejeon_Codyssey-_limjinwoo/](https://rwhitepepp.github.io/Daejeon_Codyssey-_limjinwoo/)
 
 ## 페이지 구성
 
