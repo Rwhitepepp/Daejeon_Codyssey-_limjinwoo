@@ -1,0 +1,161 @@
+:root {
+    --site-mode: light; /*사이트 모드 상태*/
+    --button-mark: "☀"; /*U+2600*/
+    --color-background: #f8f9fa; /*배경 색을 눈이 아프지 않도록 약간 어두운 회색으로 */
+    --color-surface: #ffffff; /*카드와 배경이 구분되도록 흰색*/
+    --color-text: #212529; /*색상은 AI로 얻은 조합 사용*/
+}
+
+[data-theme="dark"] {
+    --site-mode: dark; /*사이트 모드 상태*/
+    --button-mark: "⏾"; /*U+23FE*/
+    --color-background: #121212;
+    --color-surface: #1e1e1e;
+    --color-text: #f3f4f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.darkmode::before {
+    content: var(--button-mark);
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+    background-color: var(--color-surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    gap: 10px;
+    padding: 16px 20px;
+    background-color: var(--color-surface);
+    list-style: none;
+}
+
+.nav-menu.active {
+    display: flex;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    padding: 40px 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-image {
+    max-width: 30%;
+    height: auto;
+}
+
+#repo-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+#repo-list li {
+    background-color: var(--color-surface);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+}
+
+.form-success {
+    color: #16a34a;
+    margin-top: 8px;
+}
+
+#scroll-top {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+#scroll-top.show {
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .nav-menu {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        padding: 0;
+        background-color: transparent;
+    }
+
+    #cheesestick {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+}
