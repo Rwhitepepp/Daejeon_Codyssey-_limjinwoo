@@ -1,24 +1,30 @@
+const STATE = {
+    theme: localStorage.getItem('theme') === 'dark' ? 'dark' : 'light',
+    isMenuOpen: false,
+    repos: [],
+    repoStatus: 'loading'
+};
+
 const html = document.documentElement;
 const darkmode = document.querySelector('#darkmode');
 
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-} else {
-    html.setAttribute('data-theme', 'light');
+function renderTheme() {
+    html.setAttribute('data-theme', STATE.theme);
+    darkmode.setAttribute('aria-label', STATE.theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
 }
 
-darkmode.addEventListener('click', () => {
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    const nextTheme = isDark ? 'light' : 'dark';
+renderTheme();
 
-    html.setAttribute('data-theme', nextTheme);
-    localStorage.setItem('theme', nextTheme);
+darkmode.addEventListener('click', () => {
+    STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', STATE.theme);
+    renderTheme();
 });
 
 const repoList = document.querySelector('#repo-list');
 
 async function loadGithubRepos() {
+    STATE.repoStatus = 'loading';
     repoList.innerHTML = '<p class="status-message">로딩 중...</p>';
 
     try {
@@ -29,13 +35,17 @@ async function loadGithubRepos() {
         }
 
         const repos = await response.json();
+        const filteredRepos = repos.filter((repo) => !repo.fork);
+        STATE.repos = filteredRepos;
 
-        if (repos.length === 0) {
+        if (STATE.repos.length === 0) {
+            STATE.repoStatus = 'empty';
             repoList.innerHTML = '<p class="status-message">표시할 프로젝트가 없습니다.</p>';
             return;
         }
 
-        repoList.innerHTML = repos.map(({ name, description, html_url, stargazers_count, language }) => `
+        STATE.repoStatus = 'success';
+        repoList.innerHTML = STATE.repos.map(({ name, description, html_url, stargazers_count, language }) => `
             <li>
                 <article class="project-card">
                     <h3>${name}</h3>
@@ -49,6 +59,7 @@ async function loadGithubRepos() {
             </li>
         `).join('');
     } catch (error) {
+        STATE.repoStatus = 'error';
         console.error('데이터를 불러오지 못함:', error);
         repoList.innerHTML = `
             <div class="status-error">
@@ -65,13 +76,20 @@ loadGithubRepos();
 const menuBtn = document.querySelector('#cheesestick');
 const navMenu = document.querySelector('.nav-menu');
 
+function renderMenu() {
+    navMenu.classList.toggle('active', STATE.isMenuOpen);
+    menuBtn.setAttribute('aria-expanded', String(STATE.isMenuOpen));
+}
+
 menuBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
+    STATE.isMenuOpen = !STATE.isMenuOpen;
+    renderMenu();
 });
 
 navMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
+        STATE.isMenuOpen = false;
+        renderMenu();
     });
 });
 
@@ -122,37 +140,52 @@ const emailError = document.querySelector('#email-error');
 const messageError = document.querySelector('#message-error');
 const formSuccess = document.querySelector('#form-success');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    nameError.textContent = '';
-    emailError.textContent = '';
-    messageError.textContent = '';
-    formSuccess.textContent = '';
-
-    let isValid = true;
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+function validateName() {
     if (nameInput.value.trim() === '') {
         nameError.textContent = '이름을 입력해 주세요.';
-        isValid = false;
+        return false;
     }
+    nameError.textContent = '';
+    return true;
+}
 
+function validateEmail() {
     if (emailInput.value.trim() === '') {
         emailError.textContent = '이메일을 입력해 주세요.';
-        isValid = false;
+        return false;
     } else if (!emailPattern.test(emailInput.value.trim())) {
         emailError.textContent = '이메일이 올바르지 않습니다.';
-        isValid = false;
+        return false;
     }
+    emailError.textContent = '';
+    return true;
+}
 
+function validateMessage() {
     if (messageInput.value.trim() === '') {
         messageError.textContent = '메시지를 입력해 주세요.';
-        isValid = false;
+        return false;
     }
+    messageError.textContent = '';
+    return true;
+}
 
-    if (isValid) {
+nameInput.addEventListener('input', validateName);
+emailInput.addEventListener('input', validateEmail);
+messageInput.addEventListener('input', validateMessage);
+
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formSuccess.textContent = '';
+
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isMessageValid = validateMessage();
+
+    if (isNameValid && isEmailValid && isMessageValid) {
         formSuccess.textContent = '문의가 접수되었습니다.';
         contactForm.reset();
-    }
+    } //이름, 이메일, 메세지 모두 올바른지 확인하도록 함.
 });

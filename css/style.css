@@ -4,6 +4,12 @@
     --color-background: #f8f9fa; /*배경 색을 눈이 아프지 않도록 약간 어두운 회색으로 */
     --color-surface: #ffffff; /*카드와 배경이 구분되도록 흰색*/
     --color-text: #212529; /*색상은 AI로 얻은 조합 사용*/
+    --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 0.875rem;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --radius-md: 8px;
 }
 
 [data-theme="dark"] {
@@ -27,6 +33,8 @@ html {
 body {
     background-color: var(--color-background);
     color: var(--color-text);
+    font-family: var(--font-base);
+    font-size: var(--font-size-base);
     line-height: 1.6;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -42,7 +50,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 20px;
+    padding: var(--space-md) 20px;
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -65,7 +73,7 @@ body {
     left: 0;
     width: 100%;
     gap: 10px;
-    padding: 16px 20px;
+    padding: var(--space-md) 20px;
     background-color: var(--color-surface);
     list-style: none;
 }
@@ -97,32 +105,33 @@ section.visible {
 #repo-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
+    gap: var(--space-md);
     list-style: none;
     padding: 0;
 }
 
 #repo-list li {
     background-color: var(--color-surface);
-    padding: 16px;
-    border-radius: 8px;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 16px;
+    margin-bottom: var(--space-md);
 }
 
 .error-message {
     color: #dc2626;
-    font-size: 0.875rem;
+    font-size: var(--font-size-sm);
 }
 
 .form-success {
     color: #16a34a;
-    margin-top: 8px;
+    margin-top: var(--space-sm);
 }
 
 #scroll-top {
