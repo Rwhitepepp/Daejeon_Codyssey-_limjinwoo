@@ -53,13 +53,8 @@
 
 ## 실행 방법
 
-VS Code의 Live Server로 index.html을 실행하면 됨. 또는 프로젝트 폴더에서 아래 명령으로 로컬 서버를 실행할 수 있음.
+배포된 위 링크로 접속. [https://Rwhitepepp.github.io/Daejeon_Codyssey-_limjinwoo/](https://rwhitepepp.github.io/Daejeon_Codyssey-_limjinwoo/)
 
-bash
-python -m http.server 8000
-
-
-브라우저에서 http://localhost:8000을 열면 됨. GitHub 저장소 목록을 불러오려면 인터넷 연결이 필요함.
 
 ## 스크린샷
 
